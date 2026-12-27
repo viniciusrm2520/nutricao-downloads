@@ -1,0 +1,245 @@
+/* Cores e formas de app/lib/theme.dart e app/lib/toy.dart. */
+@font-face { font-family: "Baloo 2"; src: url(fontes/baloo2-800.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: Nunito; src: url(fontes/nunito-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: Nunito; src: url(fontes/nunito-900.woff2) format("woff2"); font-weight: 900; font-display: swap; }
+
+:root {
+  --tinta: #16261c;
+  --suave: #3e5647;
+  --chao: #eef6ea;
+  --trilho: #e3eedd;
+  --verde: #2fbf5b;
+  --verde-claro: #c9f5d3;
+  --verde-escuro: #0f7f38;
+  --amarelo: #ffc533;
+  --amarelo-claro: #fff3c4;
+  --roxo-claro: #e3deff;
+  --azul-claro: #bfd9ff;
+  --linha: 2.5px solid var(--tinta);
+  --sai: cubic-bezier(.23, 1, .32, 1);
+  --passa: cubic-bezier(.34, 1.4, .64, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; scroll-padding-top: 5rem; }
+body { margin: 0; background: var(--chao); color: var(--tinta); font: 700 1.0625rem/1.55 Nunito, system-ui, sans-serif; overflow-wrap: break-word; }
+b, strong { font-weight: 900; }
+h1, h2, h3 { font-family: "Baloo 2", Nunito, system-ui, sans-serif; font-weight: 800; line-height: 1.08; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem); margin-bottom: 1rem; }
+h3 { font-size: 1.375rem; }
+p { margin: 0 0 1rem; max-width: 60ch; text-wrap: pretty; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+img, svg { display: block; }
+img { max-width: 100%; height: auto; }
+small { font-size: .875rem; }
+a { color: var(--verde-escuro); text-underline-offset: .18em; text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 4px; border-radius: 6px; }
+main:focus { outline: none; }
+[hidden] { display: none !important; }
+
+.simbolos { position: absolute; width: 0; height: 0; overflow: hidden; }
+.largura { width: min(100% - 2rem, 72rem); margin-inline: auto; }
+.estreita { max-width: 46rem; }
+section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+.miudo { font-size: .9375rem; color: var(--suave); }
+
+.pular { position: absolute; left: 1rem; top: -5rem; z-index: 10; background: #fff; color: var(--tinta); padding: .6rem 1rem; border: var(--linha); border-radius: 14px; }
+.pular:focus { top: .75rem; }
+
+.cartao { background: #fff; border: var(--linha); border-radius: 20px; box-shadow: 0 5px 0 var(--tinta); padding: 1.25rem; }
+
+/* Afunda ao toque, como no app. */
+.botao {
+  display: inline-flex; align-items: center; justify-content: center; gap: .75rem;
+  min-height: 48px; padding: .5rem 1.1rem;
+  background: #fff; color: var(--tinta); font: inherit; font-weight: 900; text-decoration: none; text-align: left;
+  border: var(--linha); border-radius: 16px; box-shadow: 0 4px 0 var(--tinta);
+  cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  transition: transform 110ms var(--sai), box-shadow 110ms var(--sai), background-color 110ms;
+}
+.botao:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 0 0 var(--tinta); }
+.botao:disabled { background: var(--trilho); color: var(--suave); border-color: var(--suave); box-shadow: none; transform: translateY(4px); cursor: default; }
+.botao.pequeno { min-height: 44px; font-size: .9375rem; border-radius: 14px; }
+.baixar { justify-content: flex-start; min-height: 68px; border-radius: 18px; }
+.baixar svg { width: 30px; height: 30px; flex: none; }
+.baixar b { display: block; font: 800 1.1875rem/1.2 "Baloo 2", Nunito, sans-serif; }
+.baixar small { display: block; line-height: 1.3; }
+.baixar.meu { background: var(--verde); }
+@media (hover: hover) and (pointer: fine) {
+  .botao:not(:disabled):hover { background: var(--verde-claro); }
+  .baixar.meu:hover { background: #45cc6e; }
+  .rodape a:hover, .topo nav a:not(.botao):hover { text-decoration: underline; }
+}
+
+/* Aparelhos: a tela real, com o contorno do app. */
+.tela { width: 100%; border: 4px solid var(--tinta); border-radius: 32px; box-shadow: 0 8px 0 var(--tinta); background: var(--chao); }
+
+/* Topo */
+.topo { background: var(--amarelo); padding: max(.75rem, env(safe-area-inset-top)) 0 .75rem; position: sticky; top: 0; z-index: 5; border-bottom: var(--linha); }
+.topo-linha { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.marca { display: flex; align-items: center; gap: .6rem; min-height: 44px; font: 800 1.5rem/1 "Baloo 2", Nunito, sans-serif; color: var(--tinta); text-decoration: none; }
+.topo nav { display: flex; align-items: center; gap: 1.5rem; }
+.topo nav a:not(.botao) { color: var(--tinta); text-decoration: none; padding-block: .6rem; }
+.so-largo { display: none; }
+
+/* Abertura: os raios da tela de comemoração */
+.abertura { position: relative; overflow: hidden; background: var(--amarelo); border-bottom: var(--linha); padding-block: clamp(2.5rem, 5vw, 4.5rem) 0; }
+.abertura::before {
+  content: ""; position: absolute; inset: 0;
+  background: repeating-conic-gradient(from 6deg at 50% 72%, #ffd873 0 11.25deg, transparent 11.25deg 22.5deg);
+}
+.abertura-grade { position: relative; display: grid; gap: 2.5rem; }
+h1 { font-size: clamp(2.75rem, 1.6rem + 5.6vw, 5.25rem); line-height: .98; letter-spacing: -.015em; margin-bottom: 1.1rem; }
+.chamada { font-size: 1.1875rem; max-width: 34ch; margin-bottom: 1.5rem; }
+.baixar-grupo { display: grid; gap: 1rem; margin-bottom: 1.5rem; }
+.aviso-so { background: #fff; border: var(--linha); border-radius: 16px; padding: .8rem 1rem; }
+.abertura-nota { max-width: 46ch; }
+.abertura-nota a { color: var(--tinta); font-weight: 900; }
+.abertura-app { position: relative; width: min(78vw, 310px); margin: 4.5rem auto -7rem; }
+.abertura-app .tela { border-bottom-left-radius: 0; border-bottom-right-radius: 0; box-shadow: none; }
+.broto-topo { position: absolute; width: 132px; height: 132px; right: 8px; top: -114px; transform-origin: 50% 90%; }
+
+/* Prato */
+.prato-grade { display: grid; gap: 2.5rem; }
+.bandeja { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin: 1.5rem 0 1.25rem; }
+.bandeja button {
+  position: relative; width: 100%; height: 100%; min-height: 66px; display: flex; align-items: center; gap: .6rem; padding: .5rem .6rem; text-align: left;
+  font: inherit; color: inherit; line-height: 1.2; background: #fff; border: var(--linha); border-radius: 16px; box-shadow: 0 4px 0 var(--tinta);
+  cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  transition: transform 110ms var(--sai), box-shadow 110ms var(--sai), background-color 110ms;
+}
+.bandeja button:active { transform: translateY(4px); box-shadow: 0 0 0 var(--tinta); }
+.bandeja img { flex: none; }
+.bandeja span { min-width: 0; }
+.bandeja b { display: block; }
+.bandeja small { color: var(--suave); }
+@media (hover: hover) and (pointer: fine) { .bandeja button:hover { background: var(--amarelo-claro); } }
+.mesa { min-width: 0; }
+.fala { display: flex; align-items: center; gap: .5rem; }
+.fala .broto { width: 96px; height: 96px; flex: none; }
+.balao { flex: 1; margin: 0; background: #fff; border: var(--linha); border-radius: 20px; padding: .8rem 1rem; line-height: 1.35; min-height: 5.1rem; }
+.balao b { display: block; font-size: 1.125rem; }
+.prato {
+  width: min(100%, 300px); aspect-ratio: 1; margin: 1rem auto 1.75rem; border-radius: 50%; background: #fff;
+  border: var(--linha); box-shadow: inset 0 0 0 22px #fff, inset 0 0 0 25px var(--trilho), 0 8px 0 var(--tinta);
+  display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: .25rem; padding: 48px;
+}
+.prato img { width: 58px; height: 58px; }
+.prato .mais { align-self: center; font-weight: 900; padding: .1rem .6rem; border: 2px solid var(--tinta); border-radius: 99px; background: var(--amarelo); }
+.conta-linha { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin: 0 0 .75rem; max-width: none; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.conta-linha small { display: block; color: var(--suave); }
+.conta-linha b { font: 800 1.75rem/1.1 "Baloo 2", Nunito, sans-serif; }
+.direita { text-align: right; }
+.barra { width: 100%; height: 16px; background: #b8e9c7; border: var(--linha); border-radius: 99px; overflow: hidden; }
+.conta-botoes { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; padding-bottom: .25rem; }
+
+/* Telas */
+#app { padding-top: 2rem; }
+.telas { display: grid; gap: 3rem; margin: 2rem 0 2rem; }
+.telas .tela { max-width: 290px; margin: 0 auto 1.6rem; }
+.telas h3 { margin-bottom: .5rem; }
+.telas p { margin: 0; }
+
+/* Jogo */
+.jogo { background: var(--verde); border-block: var(--linha); }
+.jogo-grade, .chat-grade, .conta-grade { display: grid; gap: 3rem; align-items: center; }
+.jogo .tela, .chat .tela, .conta .tela { max-width: 290px; margin-inline: auto; }
+.xp { margin: 1.5rem 0; background: #fff; border: var(--linha); border-radius: 20px; box-shadow: 0 5px 0 var(--tinta); padding: .25rem 1.1rem; }
+.xp li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .85rem 0; line-height: 1.3; }
+.xp li + li { border-top: 2px solid var(--trilho); }
+.xp b { flex: none; font-size: .9375rem; background: var(--amarelo); border: 2px solid var(--tinta); border-radius: 99px; padding: .2rem .7rem; }
+.destaque { background: var(--amarelo-claro); margin-bottom: 0; }
+
+/* Chat */
+.chat { background: var(--roxo-claro); border-bottom: var(--linha); }
+.chat .cartao { margin-top: 1.75rem; }
+.chat .cartao h3 { margin-bottom: .6rem; }
+.chat .cartao li { padding-left: 1.2rem; position: relative; }
+.chat .cartao li + li { margin-top: .5rem; }
+.chat .cartao li::before { content: ""; position: absolute; left: 0; top: .6em; width: 8px; height: 8px; border-radius: 50%; background: var(--tinta); }
+
+/* Conta e instalação */
+.passos { counter-reset: p; margin: 1.25rem 0; display: grid; gap: .8rem; }
+.passos li { counter-increment: p; position: relative; padding-left: 2.75rem; min-height: 2rem; padding-top: .15rem; }
+.passos li::before {
+  content: counter(p); position: absolute; left: 0; top: 0; width: 2rem; height: 2rem; display: grid; place-items: center;
+  font: 800 1.0625rem/1 "Baloo 2", Nunito, sans-serif; background: var(--amarelo); border: 2px solid var(--tinta); border-radius: 50%;
+}
+.instalar { background: #fff; border-block: var(--linha); }
+.instalar-grade { display: grid; gap: 1.75rem; margin: 2rem 0; }
+.instalar .cartao { background: var(--chao); }
+.instalar .cartao.meu { background: var(--verde-claro); }
+.instalar .baixar { width: 100%; }
+.instalar .miudo { margin: 0; }
+.requisito { margin: .2rem 0 1rem; color: var(--suave); }
+.sem-versao { border: 2.5px dashed var(--tinta); border-radius: 16px; padding: .9rem 1.1rem; max-width: none; }
+.janela { margin: 3rem 0 0; }
+.janela img { width: 100%; border: var(--linha); border-radius: 16px; box-shadow: 0 6px 0 var(--tinta); }
+.janela figcaption { margin-top: 1.1rem; font-size: .9375rem; color: var(--suave); }
+
+/* Dúvidas */
+details { background: #fff; border: var(--linha); border-radius: 16px; margin-top: .9rem; }
+summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 56px; padding: .7rem 1.1rem; font-weight: 900; cursor: pointer; list-style: none; touch-action: manipulation; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font: 800 1.75rem/1 "Baloo 2", Nunito, sans-serif; }
+details[open] summary::after { content: "−"; }
+details p { padding: 0 1.1rem; }
+
+.rodape { background: var(--tinta); color: #fff; padding: 2.5rem 0 max(2.5rem, env(safe-area-inset-bottom)); }
+.rodape .largura { display: grid; gap: 1rem; }
+.rodape .broto { width: 84px; height: 84px; background: var(--amarelo); border-radius: 50%; }
+.rodape li a { display: inline-block; padding: .6rem 0; color: #fff; }
+.rodape :focus-visible { outline-color: var(--amarelo); }
+
+/* No celular, a bandeja encolhe para caber na tela junto com o prato, e as
+   telas viram uma fila que desliza. */
+@media (max-width: 599px) {
+  .prato-grade { gap: .25rem; }
+  .bandeja { grid-template-columns: repeat(4, 1fr); gap: .6rem .5rem; }
+  .bandeja button { flex-direction: column; justify-content: center; gap: .2rem; padding: .45rem .1rem; text-align: center; min-height: 84px; }
+  .bandeja b { font-size: .8125rem; }
+  .bandeja small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .prato { width: 212px; padding: 34px; margin-block: .75rem 1.5rem; }
+  .prato img { width: 44px; height: 44px; }
+  .telas { grid-auto-flow: column; grid-auto-columns: min(66vw, 250px); gap: 1.5rem; margin-inline: -1rem; padding: 4px 1rem 1rem; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 1rem; overscroll-behavior-x: contain; }
+  .telas:focus-visible { outline-offset: -3px; }
+  .telas li { scroll-snap-align: start; }
+}
+@media (max-width: 430px) {
+  .bandeja b { font-size: .75rem; }
+  .xp b { padding-inline: .5rem; }
+}
+@media (min-width: 600px) {
+  .baixar-grupo { grid-template-columns: repeat(2, max-content); }
+  .telas { grid-template-columns: 1fr 1fr; }
+  .rodape .largura { grid-template-columns: auto 1fr; gap: 2rem; align-items: center; }
+  .rodape ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+}
+@media (min-width: 800px) {
+  .so-largo { display: block; }
+  .jogo-grade { grid-template-columns: 290px 1fr; gap: clamp(3rem, 8vw, 7rem); }
+  .chat-grade, .conta-grade { grid-template-columns: 1fr 290px; gap: clamp(3rem, 8vw, 7rem); }
+  .instalar-grade { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 960px) {
+  .abertura::before { background-image: repeating-conic-gradient(from 6deg at 76% 60%, #ffd873 0 11.25deg, transparent 11.25deg 22.5deg); }
+  .abertura-grade { grid-template-columns: 1fr 340px; gap: 4rem; }
+  .abertura-texto { padding-block: 2.5rem 5rem; }
+  .abertura-app { width: 330px; margin: 6rem 0 -9rem auto; }
+  .broto-topo { width: 160px; height: 160px; top: -138px; }
+  .chamada { font-size: 1.3125rem; }
+  .prato-grade { grid-template-columns: 1.1fr 1fr; gap: 5rem; align-items: center; }
+  .telas { grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .broto-topo { animation: pulo 2.4s var(--sai) 3 both; }
+  @keyframes pulo { 0%, 45%, 100% { transform: none; } 10% { transform: scale(1.06, .92); } 25% { transform: translateY(-14px) scale(.97, 1.04); } 38% { transform: scale(1.04, .95); } }
+  .prato img { animation: cai 320ms var(--passa) both; }
+  @keyframes cai { from { opacity: 0; transform: translateY(-26px) scale(.8); } }
+  #prato-barra { transition: width 400ms var(--sai); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .botao, .bandeja button { transition: none; }
+}
